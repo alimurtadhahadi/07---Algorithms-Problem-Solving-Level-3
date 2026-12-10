@@ -1,0 +1,54 @@
+/*
+=================================== ⚙️ ﷽ ===================================
+  [PROBLEM] │ #01- 3x3 Random Matrix Generator & Printer
+  ----------|---------------------------------------------------------------
+  [CONTEXT] │ Course: ProgrammingAdvices (Course 7 - 2D Arrays / Matrices)
+  ----------|---------------------------------------------------------------
+  [AUTHOR]  │ Ali_Dev (@Ali_DevCode_Lab)
+  ----------|---------------------------------------------------------------
+  [DATE]    │ December 10, 2026 (Thursday)
+  ----------|---------------------------------------------------------------
+  [DESC]    │ Populates a 3x3 integer matrix with pseudo-random numbers in
+            | [1, 100] and prints the matrix formatted into rows and columns.
+  ----------|---------------------------------------------------------------
+  [URL]     │ TG: t.me/Ali_DevCode_Lab │ YT: youtube.com/Ali_Dev_Hub │ GH: github.com/alimurtadhahadi
+===========================================================================
+*/
+#include <iostream>
+#include <cstdlib>
+#include <ctime>
+#include <string>
+#include <iomanip>
+using namespace std;
+int RandomNumber(int From, int To)
+{
+    int randNum = rand() % (To - From + 1) + From;
+    return randNum;
+}
+void FillMatrixWithRandomNumbers(int Matrix[3][3], int Rows, int Cols)
+{
+    for (int i = 0; i < Rows; i++) {
+        for (int j = 0; j < Cols; j++) {
+            Matrix[i][j] = RandomNumber(1, 100);
+        }
+    }
+}
+void PrintTheMatrix(int Matrix[3][3], int Rows, int Cols)
+{
+    for (int i = 0; i < Rows; i++) {
+        for (int j = 0; j < Cols; j++) {
+            cout << setw(3) << Matrix[i][j];
+        }
+        cout << endl;
+    }
+}
+int main()
+{
+    srand((unsigned)time(NULL));
+    int Matrix[3][3];
+    FillMatrixWithRandomNumbers(Matrix, 3, 3);
+    cout << "\n The following is a 3x3 random matrix:\n";
+    PrintTheMatrix(Matrix, 3, 3);
+    system("pause>0");
+    return 0;
+}

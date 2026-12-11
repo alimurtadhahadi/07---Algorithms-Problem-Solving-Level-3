@@ -1,0 +1,83 @@
+/*
+=================================== ⚙️ ﷽ ===================================
+  [PROBLEM] │ #09 - Print Middle Row and Middle Column of a Matrix
+  ----------|---------------------------------------------------------------
+  [CONTEXT] │ Course: ProgrammingAdvices (Course 7 - 2D Arrays / Matrices)
+  ----------|---------------------------------------------------------------
+  [AUTHOR]  │ Ali_Dev (@Ali_DevCode_Lab)
+  ----------|---------------------------------------------------------------
+  [DATE]    │ December 11, 2026 (Friday)
+  ----------|---------------------------------------------------------------
+  [DESC]    │ Fills a 3x3 matrix with random numbers in [1, 100], prints the
+  ----------| matrix, and displays its middle row and middle column.
+  ----------|---------------------------------------------------------------
+  [URL]     │ TG: t.me/Ali_DevCode_Lab │ YT: youtube.com/Ali_Dev_Hub │ GH: github.com/alimurtadhahadi
+===========================================================================
+*/
+#include <iostream>
+#include <cstdio>
+#include <ctime>
+#include <cstdlib>
+#include <iomanip>
+using namespace std;
+int RandomNumber(int From, int To)
+{
+	int randNum = rand() % (To - From + 1) + From;
+	return randNum;
+}
+void FillMatrixWithRandomNumbers(int arr[3][3], short Rows, short Cols)
+{
+	for (short i = 0; i < Rows; i++)
+	{
+		for (short j = 0; j < Cols; j++)
+		{
+			arr[i][j] = RandomNumber(1, 100);
+		}
+	}
+}
+void PrintMatrix(const int arr[3][3], short Rows, short Cols)
+{
+	for (short i = 0; i < Rows; i++)
+	{
+		for (short j = 0; j < Cols; j++)
+		{
+			printf(" %0*d ", 2, arr[i][j]);
+		}
+		cout << "\n";
+	}
+}
+void PrintMiddleRow(const int arr[3][3], short Rows, short Cols)
+{
+	short MiddleRow = Rows / 2;
+	for (short i = 0; i < Cols; i++)
+	{
+		printf(" %0*d", 2, arr[MiddleRow][i]);
+	}
+	cout << endl;
+}
+void PrintMiddleColumn(const int arr[3][3], short Rows, short Cols)
+{
+	short MiddleCol = Cols / 2;
+	for (short i = 0; i < Rows; i++)
+	{
+		printf(" %0*d\n", 2, arr[i][MiddleCol]);
+	}
+}
+int main()
+{
+	srand((unsigned)time(NULL));
+	int Arr[3][3];
+
+	FillMatrixWithRandomNumbers(Arr, 3, 3);
+	cout << "\nMatrix  :\n";
+	PrintMatrix(Arr, 3, 3);
+
+	cout << "\nMiddle Row of Matrix is:\n";
+	PrintMiddleRow(Arr, 3, 3);
+
+	cout << "\nMiddle Column of Matrix is:\n";
+	PrintMiddleColumn(Arr, 3, 3);
+
+	system("pause>0");
+	return 0;
+}

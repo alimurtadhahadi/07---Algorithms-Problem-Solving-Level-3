@@ -1,0 +1,86 @@
+/*
+=================================== ⚙️ ﷽ ===================================
+  [PROBLEM] │ #12 - Check if Two Matrices Are Typical
+  ----------|---------------------------------------------------------------
+  [CONTEXT] │ Course: ProgrammingAdvices (Course 7 - 2D Arrays / Matrices)
+  ----------|---------------------------------------------------------------
+  [AUTHOR]  │ Ali_Dev (@Ali_DevCode_Lab)
+  ----------|---------------------------------------------------------------
+  [DATE]    │ December 11, 2026 (Friday)
+  ----------|---------------------------------------------------------------
+  [DESC]    │ Fills two 3x3 matrices with random numbers in [1, 10], prints
+  ----------| both, checks element-by-element equality, and prints result.
+  ----------|---------------------------------------------------------------
+  [URL]     │ TG: t.me/Ali_DevCode_Lab │ YT: youtube.com/Ali_Dev_Hub │ GH: github.com/alimurtadhahadi
+===========================================================================
+*/
+#include <iostream>
+#include <cstdio>
+#include <ctime>
+#include <cstdlib>
+using namespace std;
+int RandomNumber(int From, int To)
+{
+	int randNum = rand() % (To - From + 1) + From;
+	return randNum;
+}
+void FillMatrixWithRandomNumbers(int arr[3][3], short Rows, short Cols)
+{
+	for (short i = 0; i < Rows; i++)
+	{
+		for (short j = 0; j < Cols; j++)
+		{
+			arr[i][j] = RandomNumber(1, 10);
+		}
+	}
+}
+void PrintMatrix(const int arr[3][3], short Rows, short Cols)
+{
+	for (short i = 0; i < Rows; i++)
+	{
+		for (short j = 0; j < Cols; j++)
+		{
+			printf(" %0*d ", 2, arr[i][j]);
+		}
+		cout << "\n";
+	}
+}
+bool AreTypicalMatrices(const int Matrix1[3][3], const int Matrix2[3][3], short Rows, short Cols)
+{
+	for (short i = 0; i < Rows; i++)
+	{
+		for (short j = 0; j < Cols; j++)
+		{
+			if (Matrix1[i][j] != Matrix2[i][j])
+			{
+				return false;
+			}
+		}
+	}
+	return true;
+}
+int main()
+{
+	srand((unsigned)time(NULL));
+	int Arr1[3][3], Arr2[3][3];
+
+	FillMatrixWithRandomNumbers(Arr1, 3, 3);
+	cout << "\nMatrix 1 :\n";
+	PrintMatrix(Arr1, 3, 3);
+
+	FillMatrixWithRandomNumbers(Arr2, 3, 3);
+	cout << "\nMatrix 2 :\n";
+	PrintMatrix(Arr2, 3, 3);
+
+	if (AreTypicalMatrices(Arr1, Arr2, 3, 3))
+	{
+		cout << "\nYES: both matrices are typical.\n";
+	}
+	else
+	{
+		cout << "\nNo: matrices are NOT typical.\n";
+	}
+
+	system("pause>0");
+	return 0;
+}

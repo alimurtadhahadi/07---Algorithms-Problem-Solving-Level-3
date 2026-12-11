@@ -1,0 +1,51 @@
+/*
+=================================== ⚙️ ﷽ ===================================
+  [PROBLEM] │ #06 - 3x3 Ordered Matrix
+  ----------|---------------------------------------------------------------
+  [CONTEXT] │ Course: ProgrammingAdvices (Course 7 - 2D Arrays / Matrices)
+  ----------|---------------------------------------------------------------
+  [AUTHOR]  │ Ali_Dev (@Ali_DevCode_Lab)
+  ----------|---------------------------------------------------------------
+  [DATE]    │ December 11, 2026 (Friday)
+  ----------|---------------------------------------------------------------
+  [DESC]    │ Fills a 3x3 integer matrix with sequential ordered numbers from
+  ----------| 1 to 9 and prints the matrix formatted into rows and columns.
+  ----------|---------------------------------------------------------------
+  [URL]     │ TG: t.me/Ali_DevCode_Lab │ YT: youtube.com/Ali_Dev_Hub │ GH: github.com/alimurtadhahadi
+===========================================================================
+*/
+#include <iostream>
+using namespace std;
+void FillMatrixWithOrderedNumbers(int Arr[3][3], int Rows, int Cols)
+{
+	int Counter = 1;
+	for (int i = 0; i < Rows; i++)
+	{
+		for (int j = 0; j < Cols; j++)
+		{
+			Arr[i][j] = Counter;
+			Counter++;
+		}
+	}
+}
+void PrintMatrix(const int Arr[3][3], int Rows, int Cols)
+{
+	for (int i = 0; i < Rows; i++)
+	{
+		for (int j = 0; j < Cols; j++)
+		{
+			cout << Arr[i][j] << " ";
+		}
+		cout << "\n";
+	}
+}
+int main()
+{
+	int Arr[3][3];
+
+	FillMatrixWithOrderedNumbers(Arr, 3, 3);
+	cout << "\nThe following is a 3x3 ordered matrix:\n";
+	PrintMatrix(Arr, 3, 3);
+
+	return 0;
+}

@@ -1,0 +1,87 @@
+/*
+=================================== ⚙️ ﷽ ===================================
+  [PROBLEM] │ #05 - Sum Each Column in a 3x3 Matrix in Array
+  ----------|---------------------------------------------------------------
+  [CONTEXT] │ Course: ProgrammingAdvices (Course 7 - 2D Arrays / Matrices)
+  ----------|---------------------------------------------------------------
+  [AUTHOR]  │ Ali_Dev (@Ali_DevCode_Lab)
+  ----------|---------------------------------------------------------------
+  [DATE]    │ December 11, 2026 (Friday)
+  ----------|---------------------------------------------------------------
+  [DESC]    │ Fills a 3x3 random matrix, stores each column's sum into a 1D
+  ----------| array (arrSum[3]), and prints the stored column sums.
+  ----------|---------------------------------------------------------------
+  [URL]     │ TG: t.me/Ali_DevCode_Lab │ YT: youtube.com/Ali_Dev_Hub │ GH: github.com/alimurtadhahadi
+===========================================================================
+*/
+#include <iostream>
+#include <ctime>
+#include <cstdlib>
+#include <iomanip>
+using namespace std;
+int RandomNumber(int From, int To)
+{
+	int randNum = rand() % (To - From + 1) + From;
+	return randNum;
+}
+void FillMatrixWithRandomNumbers(int arr[3][3], short Rows, short Cols)
+{
+	for (short i = 0; i < Rows; i++)
+	{
+		for (short j = 0; j < Cols; j++)
+		{
+			arr[i][j] = RandomNumber(1, 100);
+		}
+	}
+}
+void PrintMatrix(const int arr[3][3], short Rows, short Cols)
+{
+	for (short i = 0; i < Rows; i++)
+	{
+		for (short j = 0; j < Cols; j++)
+		{
+			cout << setw(3) << arr[i][j] << " ";
+		}
+		cout << "\n";
+	}
+}
+int ColSum(const int arr[3][3], short Rows, short ColNumber)
+{
+	int Sum = 0;
+	for (short j = 0; j < Rows; j++)
+	{
+		Sum += arr[j][ColNumber];
+	}
+	return Sum;
+}
+void SumMatixColsInArry(const int arr[3][3], int arrSum[3], short Rows, short Cols)
+{
+	for (short i = 0; i < Cols; i++)
+	{
+		arrSum[i] = ColSum(arr, Rows, i);
+	}
+}
+void PrintColsSumArray(const int arr[3], short Cols)
+{
+	cout << "\nThe following are the sum of each column in the matrix:\n";
+	for (short i = 0; i < Cols; i++)
+	{
+		cout << " Column " << i + 1 << " Sum = " << arr[i] << endl;
+	}
+}
+int main()
+{
+	srand((unsigned)time(NULL));
+	int arr[3][3];
+	int arrSum[3];
+
+	FillMatrixWithRandomNumbers(arr, 3, 3);
+	cout << "\nThe following is a 3x3 random matrix:\n";
+	PrintMatrix(arr, 3, 3);
+
+	SumMatixColsInArry(arr, arrSum, 3, 3);
+	PrintColsSumArray(arrSum, 3);
+
+	system("pause>0");
+	return 0;
+}

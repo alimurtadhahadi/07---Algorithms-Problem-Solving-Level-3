@@ -1,0 +1,81 @@
+/*
+=================================== ⚙️ ﷽ ===================================
+  [PROBLEM] │ #20 - Check if a 3x3 Matrix Is a Palindrome Matrix
+  ----------|---------------------------------------------------------------
+  [CONTEXT] │ Course: ProgrammingAdvices (Course 7 - 2D Arrays / Matrices)
+  ----------|---------------------------------------------------------------
+  [AUTHOR]  │ Ali_Dev (@Ali_DevCode_Lab)
+  ----------|---------------------------------------------------------------
+  [DATE]    │ December 15, 2026 (Tuesday)
+  ----------|---------------------------------------------------------------
+  [DESC]    │ Fills a 3x3 matrix with random numbers in [0, 10], prints it,
+  ----------| and checks whether every row reads the same forward and
+  ----------| backward (Palindrome Matrix check).
+  ----------|---------------------------------------------------------------
+  [URL]     │ TG: t.me/Ali_DevCode_Lab │ YT: youtube.com/Ali_Dev_Hub │ GH: github.com/alimurtadhahadi
+===========================================================================
+*/
+#include <iostream>
+#include <ctime>
+#include <cstdlib>
+#include <iomanip>
+using namespace std;
+int RandomNumber(int From, int To)
+{
+	int randNum = rand() % (To - From + 1) + From;
+	return randNum;
+}
+void FillMatrixWithRandomNumbers(int arr[3][3], short Rows, short Cols)
+{
+	for (short i = 0; i < Rows; i++)
+	{
+		for (short j = 0; j < Cols; j++)
+		{
+			arr[i][j] = RandomNumber(0, 10);
+		}
+	}
+}
+void PrintMatrix(const int arr[3][3], short Rows, short Cols)
+{
+	for (short i = 0; i < Rows; i++)
+	{
+		for (short j = 0; j < Cols; j++)
+		{
+			cout << setw(2) << arr[i][j] << "  ";
+		}
+		cout << "\n";
+	}
+}
+bool IsPalindromeMatrix(const int Matrix1[3][3], short Rows, short Cols)
+{
+	for (short i = 0; i < Rows; i++)
+	{
+		for (short j = 0; j < Cols / 2; j++)
+		{
+			if (Matrix1[i][j] != Matrix1[i][Cols - 1 - j])
+			{
+				return false;
+			}
+		}
+	}
+	return true;
+}
+int main()
+{
+	srand((unsigned)time(NULL));
+	int Arr1[3][3];
+
+	FillMatrixWithRandomNumbers(Arr1, 3, 3);
+	cout << "\nMatrix 1 :\n";
+	PrintMatrix(Arr1, 3, 3);
+
+	if (IsPalindromeMatrix(Arr1, 3, 3)){
+		cout << "\nYes: Matrix is Palindrome\n";
+	}
+	else{
+		cout << "\nNo: Matrix is NOT Palindrome\n";
+	}
+
+	system("pause>0");
+	return 0;
+}

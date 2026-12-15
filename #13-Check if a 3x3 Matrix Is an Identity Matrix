@@ -1,0 +1,97 @@
+/*
+=================================== ⚙️ ﷽ ===================================
+  [PROBLEM] │ #13 - Check if a 3x3 Matrix Is an Identity Matrix
+  ----------|---------------------------------------------------------------
+  [CONTEXT] │ Course: ProgrammingAdvices (Course 7 - 2D Arrays / Matrices)
+  ----------|---------------------------------------------------------------
+  [AUTHOR]  │ Ali_Dev (@Ali_DevCode_Lab)
+  ----------|---------------------------------------------------------------
+  [DATE]    │ December 15, 2026 (Tuesday)
+  ----------|---------------------------------------------------------------
+  [DESC]    │ Fills a 3x3 matrix with random numbers in [0, 1], prints it,
+  ----------| checks if it is an identity matrix (1s on main diagonal, 0s
+  ----------| elsewhere), and prints YES or No.
+  ----------|---------------------------------------------------------------
+  [URL]     │ TG: t.me/Ali_DevCode_Lab │ YT: youtube.com/Ali_Dev_Hub │ GH: github.com/alimurtadhahadi
+===========================================================================
+*/
+
+#include <iostream>
+#include <cstdio>
+#include <ctime>
+#include <cstdlib>
+//#include <windows.h>
+using namespace std;
+
+int RandomNumber(int From, int To)
+{
+	int randNum = rand() % (To - From + 1) + From;
+	return randNum;
+}
+
+void FillMatrixWithRandomNumbers(int arr[3][3], short Rows, short Cols)
+{
+	for (short i = 0; i < Rows; i++)
+	{
+		for (short j = 0; j < Cols; j++)
+		{
+			arr[i][j] = RandomNumber(0, 1);
+		}
+	}
+}
+
+void PrintMatrix(const int arr[3][3], short Rows, short Cols)
+{
+	for (short i = 0; i < Rows; i++)
+	{
+		for (short j = 0; j < Cols; j++)
+		{
+			cout << arr[i][j] << " ";
+		}
+		cout << "\n";
+	}
+}
+
+bool IsIdentityMatrix(const int Matrix[3][3], short Rows, short Cols)
+{
+	for (short i = 0; i < Rows; i++)
+	{
+		for (short j = 0; j < Cols; j++)
+		{
+			if (i == j && Matrix[i][j] != 1)
+			{
+				return false;
+			}
+			else if (i != j && Matrix[i][j] != 0)
+			{
+				return false;
+			}
+		}
+	}
+	return true;
+}
+
+int main()
+{
+	srand((unsigned)time(NULL));
+	//while(true){
+	int Arr1[3][3];
+
+	FillMatrixWithRandomNumbers(Arr1, 3, 3);
+	cout << "\nMatrix 1 :\n";
+	PrintMatrix(Arr1, 3, 3);
+	//It takes an average of 512 times to match.Just delete(//) that before codes
+	if (IsIdentityMatrix(Arr1, 3, 3))
+	{
+		cout << "\nYES: Matrix is identity.\n";
+		//break;
+	}
+	else
+	{
+		cout << "\nNo: Matrix is NOT identity.\n";
+	}
+	//system("cls");
+	//}
+	system("pause>0");
+	return 0;
+}

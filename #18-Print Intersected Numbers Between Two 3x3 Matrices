@@ -1,0 +1,100 @@
+/*
+=================================== ⚙️ ﷽ ===================================
+  [PROBLEM] │ #18 - Print Intersected Numbers Between Two 3x3 Matrices
+  ----------|---------------------------------------------------------------
+  [CONTEXT] │ Course: ProgrammingAdvices (Course 7 - 2D Arrays / Matrices)
+  ----------|---------------------------------------------------------------
+  [AUTHOR]  │ Ali_Dev (@Ali_DevCode_Lab)
+  ----------|---------------------------------------------------------------
+  [DATE]    │ December 15, 2026 (Tuesday)
+  ----------|---------------------------------------------------------------
+  [DESC]    │ Fills two 3x3 matrices with random numbers in [0, 100], prints
+  ----------| both, and prints all elements from Matrix 1 that also exist
+  ----------| anywhere inside Matrix 2.
+  ----------|---------------------------------------------------------------
+  [URL]     │ TG: t.me/Ali_DevCode_Lab │ YT: youtube.com/Ali_Dev_Hub │ GH: github.com/alimurtadhahadi
+===========================================================================
+*/
+#include <iostream>
+#include <ctime>
+#include <cstdlib>
+#include <iomanip>
+using namespace std;
+int RandomNumber(int From, int To)
+{
+	int randNum = rand() % (To - From + 1) + From;
+	return randNum;
+}
+void FillMatrixWithRandomNumbers(int arr[3][3], short Rows, short Cols)
+{
+	for (short i = 0; i < Rows; i++)
+	{
+		for (short j = 0; j < Cols; j++)
+		{
+			arr[i][j] = RandomNumber(0, 100);
+		}
+	}
+}
+
+void PrintMatrix(const int arr[3][3], short Rows, short Cols)
+{
+	for (short i = 0; i < Rows; i++)
+	{
+		for (short j = 0; j < Cols; j++)
+		{
+			cout << setw(3) << arr[i][j] << "  ";
+		}
+		cout << "\n";
+	}
+}
+
+bool IsNumberInMatrix(const int Matrix[3][3], int Number, short Rows, short Cols)
+{
+	for (short i = 0; i < Rows; i++)
+	{
+		for (short j = 0; j < Cols; j++)
+		{
+			if (Matrix[i][j] == Number)
+			{
+				return true;
+			}
+		}
+	}
+	return false;
+}
+
+void PrintIntersectedNumbers(const int Matrix1[3][3], const int Matrix2[3][3], short Rows, short Cols)
+{
+	for (short i = 0; i < Rows; i++)
+	{
+		for (short j = 0; j < Cols; j++)
+		{
+			int Number = Matrix1[i][j];
+			if (IsNumberInMatrix(Matrix2, Number, Rows, Cols))
+			{
+				cout << Number << "  ";
+			}
+		}
+	}
+	cout << "\n";
+}
+
+int main()
+{
+	srand((unsigned)time(NULL));
+	int Arr1[3][3], Arr2[3][3];
+
+	FillMatrixWithRandomNumbers(Arr1, 3, 3);
+	cout << "\nMatrix 1 :\n";
+	PrintMatrix(Arr1, 3, 3);
+
+	FillMatrixWithRandomNumbers(Arr2, 3, 3);
+	cout << "\nMatrix 2 :\n";
+	PrintMatrix(Arr2, 3, 3);
+
+	cout << "\nIntersected Number/s is/are :\n";
+	PrintIntersectedNumbers(Arr1, Arr2, 3, 3);
+
+	system("pause>0");
+	return 0;
+}

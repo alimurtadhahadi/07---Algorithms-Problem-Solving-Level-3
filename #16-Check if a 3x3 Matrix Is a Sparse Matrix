@@ -1,0 +1,90 @@
+/*
+=================================== ⚙️ ﷽ ===================================
+  [PROBLEM] │ #16 - Check if a 3x3 Matrix Is a Sparse Matrix
+  ----------|---------------------------------------------------------------
+  [CONTEXT] │ Course: ProgrammingAdvices (Course 7 - 2D Arrays / Matrices)
+  ----------|---------------------------------------------------------------
+  [AUTHOR]  │ Ali_Dev (@Ali_DevCode_Lab)
+  ----------|---------------------------------------------------------------
+  [DATE]    │ December 15, 2026 (Tuesday)
+  ----------|---------------------------------------------------------------
+  [DESC]    │ Fills a 3x3 matrix with random numbers in [0, 10], prints it,
+  ----------| counts zeros, and checks whether zeros are at least half of
+  ----------| the total matrix elements (Sparse Matrix check).
+  ----------|---------------------------------------------------------------
+  [URL]     │ TG: t.me/Ali_DevCode_Lab │ YT: youtube.com/Ali_Dev_Hub │ GH: github.com/alimurtadhahadi
+===========================================================================
+*/
+#include <iostream>
+#include <ctime>
+#include <cstdlib>
+#include <iomanip>
+#include <cmath>
+using namespace std;
+int RandomNumber(int From, int To)
+{
+	int randNum = rand() % (To - From + 1) + From;
+	return randNum;
+}
+void FillMatrixWithRandomNumbers(int arr[3][3], short Rows, short Cols)
+{
+	for (short i = 0; i < Rows; i++)
+	{
+		for (short j = 0; j < Cols; j++)
+		{
+			arr[i][j] = RandomNumber(0, 10);
+		}
+	}
+}
+void PrintMatrix(const int arr[3][3], short Rows, short Cols)
+{
+	for (short i = 0; i < Rows; i++)
+	{
+		for (short j = 0; j < Cols; j++)
+		{
+			cout << setw(2) << arr[i][j] << "  ";
+		}
+		cout << "\n";
+	}
+}
+unsigned short CountNumberInMatrix(const int Matrix[3][3], int Number, short Rows, short Cols)
+{
+	unsigned short NumberCounter = 0;
+	for (short i = 0; i < Rows; i++)
+	{
+		for (short j = 0; j < Cols; j++)
+		{
+			if (Matrix[i][j] == Number)
+			{
+				NumberCounter++;
+			}
+		}
+	}
+	return NumberCounter;
+}
+bool IsSparseMatrix(const int Matrix[3][3], short Rows, short Cols)
+{
+	int MatrixSize = Rows * Cols;
+	return (CountNumberInMatrix(Matrix, 0, Rows, Cols) >= ceil((float)MatrixSize / 2));
+}
+int main()
+{
+	srand((unsigned)time(NULL));
+	int Arr1[3][3];
+
+	FillMatrixWithRandomNumbers(Arr1, 3, 3);
+	cout << "\nMatrix 1 :\n";
+	PrintMatrix(Arr1, 3, 3);
+
+	if (IsSparseMatrix(Arr1, 3, 3))
+	{
+		cout << "\nYes: It is Sparse\n";
+	}
+	else
+	{
+		cout << "\nNo: It's NOT Sparse\n";
+	}
+
+	system("pause>0");
+	return 0;
+}

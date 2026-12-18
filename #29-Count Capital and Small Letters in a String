@@ -1,0 +1,60 @@
+/*
+=================================== ⚙️ ﷽ ===================================
+  [PROBLEM] │ #29 - Count Capital and Small Letters in a String
+  ----------|---------------------------------------------------------------
+  [CONTEXT] │ Course: ProgrammingAdvices (Course 7 - Strings & Algorithms)
+  ----------|---------------------------------------------------------------
+  [AUTHOR]  │ Ali_Dev (@Ali_DevCode_Lab)
+  ----------|---------------------------------------------------------------
+  [DATE]    │ December 18, 2026 (Friday)
+  ----------|---------------------------------------------------------------
+  [DESC]    │ Reads a sentence and counts its total length, uppercase letters,
+  ----------| and lowercase letters using safe cctype casts.
+  ----------|---------------------------------------------------------------
+  [URL]     │ TG: t.me/Ali_DevCode_Lab │ YT: youtube.com/Ali_Dev_Hub │ GH: github.com/alimurtadhahadi
+===========================================================================
+*/
+#include <iostream>
+#include <string>
+#include <cctype>
+using namespace std;
+string ReadSentence()
+{
+	string Sentence = "";
+	cout << "Please Enter Your String : ";
+	getline(cin, Sentence);
+	return Sentence;
+}
+short CountAllCapitalLetters(const string& Sentence)
+{
+	short Counter = 0;
+	for (size_t i = 0; i < Sentence.length(); i++)
+	{
+		if (isupper(static_cast<unsigned char>(Sentence[i]))){
+			Counter++;
+		}
+	}
+	return Counter;
+}
+short CountAllSmallLetters(const string& Sentence)
+{
+	short Counter = 0;
+	for (size_t i = 0; i < Sentence.length(); i++)
+	{
+		if (islower(static_cast<unsigned char>(Sentence[i]))){
+			Counter++;
+		}
+	}
+	return Counter;
+}
+int main()
+{
+	string Sentence = ReadSentence();
+
+	cout << "\nString Length : [" << Sentence.length() << "]";
+	cout << "\nCapital Letters Count : [" << CountAllCapitalLetters(Sentence) << "]";
+	cout << "\nSmall Letters Count : [" << CountAllSmallLetters(Sentence) << "]\n";
+
+	system("pause>0");
+	return 0;
+}

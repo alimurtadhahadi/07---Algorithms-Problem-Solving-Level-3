@@ -1,0 +1,40 @@
+/*
+=================================== ⚙️ ﷽ ===================================
+  [PROBLEM] │ #22 - Print Fibonacci Series Using Recursion
+  ----------|---------------------------------------------------------------
+  [CONTEXT] │ Course: ProgrammingAdvices (Course 7 - Algorithms & Problem Solving)
+  ----------|---------------------------------------------------------------
+  [AUTHOR]  │ Ali_Dev (@Ali_DevCode_Lab)
+  ----------|---------------------------------------------------------------
+  [DATE]    │ December 18, 2026 (Friday)
+  ----------|---------------------------------------------------------------
+  [DESC]    │ Prints the first N Fibonacci numbers recursively using two
+  ----------| previous-term trackers (Prev1, Prev2) in O(N) time.
+  ----------|---------------------------------------------------------------
+  [URL]     │ TG: t.me/Ali_DevCode_Lab │ YT: youtube.com/Ali_Dev_Hub │ GH: github.com/alimurtadhahadi
+===========================================================================
+*/
+#include <iostream>
+using namespace std;
+void PrintFibonacciUsingRecursion(short Number, unsigned long long Prev1, unsigned long long Prev2)
+{
+	if (Number <= 0)
+	{
+		return;
+	}
+
+	unsigned long long FebNumber = Prev1 + Prev2;
+	cout << FebNumber << "  ";
+
+	Prev2 = Prev1;
+	Prev1 = FebNumber;
+
+	PrintFibonacciUsingRecursion(Number - 1, Prev1, Prev2);
+}
+
+int main()
+{
+	PrintFibonacciUsingRecursion(20, 0, 1);
+	cout << "\n";
+	return 0;
+}

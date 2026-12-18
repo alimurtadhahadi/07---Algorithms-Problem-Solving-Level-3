@@ -1,0 +1,70 @@
+/*
+=================================== ⚙️ ﷽ ===================================
+  [PROBLEM] │ #26 - Upper and Lower All Letters of a String
+  ----------|---------------------------------------------------------------
+  [CONTEXT] │ Course: ProgrammingAdvices (Course 7 - Strings & Algorithms)
+  ----------|---------------------------------------------------------------
+  [AUTHOR]  │ Ali_Dev (@Ali_DevCode_Lab)
+  ----------|---------------------------------------------------------------
+  [DATE]    │ December 18, 2026 (Friday)
+  ----------|---------------------------------------------------------------
+  [DESC]    │ Reads a non-empty sentence, converts all letters to uppercase,
+  ----------| prints the result, then converts all letters to lowercase and
+  ----------| prints the result using safe cctype casts.
+  ----------|---------------------------------------------------------------
+  [URL]     │ TG: t.me/Ali_DevCode_Lab │ YT: youtube.com/Ali_Dev_Hub │ GH: github.com/alimurtadhahadi
+===========================================================================
+*/
+#include <iostream>
+#include <string>
+#include <cctype>
+using namespace std;
+
+string ReadString()
+{
+	string Sentence = "";
+	do
+	{
+		cout << "Please Enter Your String : ";
+		getline(cin, Sentence);
+	} while (Sentence.empty());
+	return Sentence;
+}
+
+string UpperAllLetters(string Sentence)
+{
+	for (size_t i = 0; i < Sentence.length(); i++)
+	{
+		Sentence[i] = static_cast<char>(toupper(static_cast<unsigned char>(Sentence[i])));
+	}
+	return Sentence;
+}
+
+string LowerAllLetters(string Sentence)
+{
+	for (size_t i = 0; i < Sentence.length(); i++)
+	{
+		Sentence[i] = static_cast<char>(tolower(static_cast<unsigned char>(Sentence[i])));
+	}
+	return Sentence;
+}
+
+int main()
+{
+	string Sentence = ReadString();
+
+	Sentence = UpperAllLetters(Sentence);
+	string PrintedSentence = " Your Sentence After convert sentence to UPPER case : [ " + Sentence + " ]";
+	cout << string(PrintedSentence.length() + 1, '=') << endl;
+	cout << PrintedSentence << endl;
+	cout << string(PrintedSentence.length() + 1, '=') << endl;
+
+	Sentence = LowerAllLetters(Sentence);
+	PrintedSentence = " Your Sentence After convert sentence to lower case : [ " + Sentence + " ]";
+	cout << string(PrintedSentence.length() + 1, '=') << endl;
+	cout << PrintedSentence << endl;
+	cout << string(PrintedSentence.length() + 1, '=') << endl;
+
+	system("pause>0");
+	return 0;
+}

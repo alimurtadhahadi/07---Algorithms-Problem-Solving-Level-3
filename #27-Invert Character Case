@@ -1,0 +1,50 @@
+/*
+=================================== ⚙️ ﷽ ===================================
+  [PROBLEM] │ #27 - Invert Character Case
+  ----------|---------------------------------------------------------------
+  [CONTEXT] │ Course: ProgrammingAdvices (Course 7 - Strings & Algorithms)
+  ----------|---------------------------------------------------------------
+  [AUTHOR]  │ Ali_Dev (@Ali_DevCode_Lab)
+  ----------|---------------------------------------------------------------
+  [DATE]    │ December 18, 2026 (Friday)
+  ----------|---------------------------------------------------------------
+  [DESC]    │ Reads a single character with length validation and inverts its
+  ----------| letter case (uppercase <-> lowercase) using safe cctype casts.
+  ----------|---------------------------------------------------------------
+  [URL]     │ TG: t.me/Ali_DevCode_Lab │ YT: youtube.com/Ali_Dev_Hub │ GH: github.com/alimurtadhahadi
+===========================================================================
+*/
+#include <iostream>
+#include <string>
+#include <cctype>
+using namespace std;
+
+char ReadCharacter()
+{
+	string Character = "";
+	do
+	{
+		cout << "Please Enter Your Character : ";
+		cin >> Character;
+	} while (Character.length() > 1);
+	return Character[0];
+}
+
+char InvertLetterCase(char Character)
+{
+	unsigned char SafeChar = static_cast<unsigned char>(Character);
+	return isupper(SafeChar)
+		? static_cast<char>(tolower(SafeChar))
+		: static_cast<char>(toupper(SafeChar));
+}
+
+int main()
+{
+	char Character = ReadCharacter();
+
+	Character = InvertLetterCase(Character);
+	cout << "\nCharacter After Inverting letter case : " << Character << endl;
+
+	system("pause>0");
+	return 0;
+}

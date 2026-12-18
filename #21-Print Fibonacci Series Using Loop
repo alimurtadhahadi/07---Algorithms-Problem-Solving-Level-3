@@ -1,0 +1,44 @@
+/*
+=================================== ⚙️ ﷽ ===================================
+  [PROBLEM] │ #21 - Print Fibonacci Series Using Loop
+  ----------|---------------------------------------------------------------
+  [CONTEXT] │ Course: ProgrammingAdvices (Course 7 - Algorithms & Problem Solving)
+  ----------|---------------------------------------------------------------
+  [AUTHOR]  │ Ali_Dev (@Ali_DevCode_Lab)
+  ----------|---------------------------------------------------------------
+  [DATE]    │ December 18, 2026 (Friday)
+  ----------|---------------------------------------------------------------
+  [DESC]    │ Prints the first N Fibonacci numbers iteratively using two
+  ----------| previous-term trackers (Prev1, Prev2) in O(N) time.
+  ----------|---------------------------------------------------------------
+  [URL]     │ TG: t.me/Ali_DevCode_Lab │ YT: youtube.com/Ali_Dev_Hub │ GH: github.com/alimurtadhahadi
+===========================================================================
+*/
+#include <iostream>
+using namespace std;
+void PrintFibonacciUsingLoop(short Number)
+{
+	if (Number <= 0)
+	{
+		return;
+	}
+
+	unsigned long long FebNumber = 0;
+	unsigned long long Prev1 = 1, Prev2 = 0;
+
+	cout << "1  ";
+	for (short i = 2; i <= Number; i++)
+	{
+		FebNumber = Prev1 + Prev2;
+		cout << FebNumber << "  ";
+		Prev2 = Prev1;
+		Prev1 = FebNumber;
+	}
+	cout << "\n";
+}
+
+int main()
+{
+	PrintFibonacciUsingLoop(10);
+	return 0;
+}

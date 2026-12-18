@@ -1,0 +1,60 @@
+/*
+=================================== ⚙️ ﷽ ===================================
+  [PROBLEM] │ #24 - Upper First Letter of Each Word
+  ----------|---------------------------------------------------------------
+  [CONTEXT] │ Course: ProgrammingAdvices (Course 7 - Strings & Algorithms)
+  ----------|---------------------------------------------------------------
+  [AUTHOR]  │ Ali_Dev (@Ali_DevCode_Lab)
+  ----------|---------------------------------------------------------------
+  [DATE]    │ December 18, 2026 (Friday)
+  ----------|---------------------------------------------------------------
+  [DESC]    │ Reads a non-empty sentence and converts the first letter of
+  ----------| each word to uppercase using a state flag and safe toupper.
+  ----------|---------------------------------------------------------------
+  [URL]     │ TG: t.me/Ali_DevCode_Lab │ YT: youtube.com/Ali_Dev_Hub │ GH: github.com/alimurtadhahadi
+===========================================================================
+*/
+#include <iostream>
+#include <string>
+#include <cctype>
+using namespace std;
+
+string ReadString()
+{
+	string Sentence = "";
+	do
+	{
+		cout << "Please Enter Your String : ";
+		getline(cin, Sentence);
+	} while (Sentence.empty());
+	return Sentence;
+}
+
+string UpperFirstLetterOfEachWord(string Sentence)
+{
+	bool isFirstLetter = true;
+
+	for (size_t i = 0; i < Sentence.length(); i++)
+	{
+		if (Sentence[i] != ' ' && isFirstLetter)
+		{
+			Sentence[i] = static_cast<char>(toupper(static_cast<unsigned char>(Sentence[i])));
+		}
+		isFirstLetter = (Sentence[i] == ' ');
+	}
+	return Sentence;
+}
+
+int main()
+{
+	string Sentence = ReadString();
+	Sentence = UpperFirstLetterOfEachWord(Sentence);
+
+	string PrintedSentence = " Your Sentence After convert every first letter of each word : [ " + Sentence + " ]";
+	cout << string(PrintedSentence.length()+1, '=') << endl;
+	cout << PrintedSentence << endl;
+	cout << string(PrintedSentence.length()+1, '=') << endl;
+
+	system("pause>0");
+	return 0;
+}
